@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#8B1538">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mafiya — O'yinchilar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Asosiy sahifa — O'yinchilar -->
+    <div class="view view-players" id="viewPlayers">
+      <header class="header">
+        <h1 class="title">O'yinchilar</h1>
+        <button type="button" class="btn-settings" id="btnSettings" aria-label="Sozlamalar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </header>
+
+      <main class="main">
+        <div class="add-row">
+          <input
+            type="text"
+            id="playerInput"
+            class="input-player"
+            placeholder="O'yinchi kiriting"
+            maxlength="30"
+            autocomplete="off"
+            aria-label="O'yinchi ismini kiriting"
+          />
+          <button type="button" class="btn-add" id="btnAdd" aria-label="O'yinchi qo'shish">
+            <span class="icon-plus">+</span>
+          </button>
+        </div>
+
+        <div class="player-list" id="playerList" role="list"></div>
+
+        <p class="hint" id="hint" aria-live="polite">
+          Davom etish uchun kamida 3 ta o'yinchi qo'shing
+        </p>
+      </main>
+
+      <footer class="footer">
+        <div class="bottom-bar" id="bottomBar" role="button" aria-label="O'yinni boshlash" aria-hidden="true">
+          <span class="bottom-bar-label">Boshlash</span>
+          <span class="bottom-bar-divider"></span>
+          <span class="bottom-bar-count" id="bottomBarCount">3 ta o'yinchi</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Kategoriyalar sahifasi — Boshlash dan keyin, rasmdagidek karta -->
+    <div class="view view-categories" id="viewCategories" aria-hidden="true">
+      <header class="header header-categories">
+        <button type="button" class="btn-back" id="btnBackToPlayers" aria-label="Asosiy sahifaga">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </button>
+        <h1 class="title title-categories">Kategoriyalar</h1>
+        <button type="button" class="btn-info" aria-label="Ma'lumot">
+          <span class="btn-info-text">i</span>
+        </button>
+      </header>
+
+      <main class="main main-categories">
+        <div class="category-card" id="categoryCard">
+          <div class="category-card-content">
+            <div class="category-card-text">
+              <h2 class="category-card-title">Party Time</h2>
+              <p class="category-card-desc">Oson va qiziqarli — kulgi va biroz tartibsizlik bilan. Do'stlar bilan kechaga mos.</p>
+            </div>
+            <div class="category-card-icons" aria-hidden="true">
+              <span class="card-emoji">🍾</span>
+              <span class="card-emoji">🪩</span>
+              <span class="card-emoji">✨</span>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="footer footer-categories">
+        <div class="category-player-count" id="categoryPlayerCount">3 ta o'yinchi</div>
+      </footer>
+    </div>
+
+    <!-- O'yin sozlamalari — Party Time bosilganda, rasmdagidek -->
+    <div class="view view-settings" id="viewSettings" aria-hidden="true">
+      <header class="header header-settings">
+        <button type="button" class="btn-back" id="btnBackToCategories" aria-label="Kategoriyalarga qaytish">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="title title-settings">O'yin sozlamalari</h1>
+        <span class="header-spacer"></span>
+      </header>
+
+      <main class="main main-settings">
+        <!-- Imposter(lar) soni -->
+        <div class="settings-card">
+          <h2 class="settings-card-title">Imposter</h2>
+          <p class="settings-card-desc">Nechta o'yinchi Imposter rolida bo'lsin?</p>
+          <p class="settings-card-hint" id="imposterHint">3 ta o'yinchi uchun tavsiya: 1</p>
+          <div class="settings-stepper">
+            <button type="button" class="stepper-btn" id="imposterMinus" aria-label="Kamaytirish">−</button>
+            <span class="stepper-value" id="imposterValue">1</span>
+            <button type="button" class="stepper-btn" id="imposterPlus" aria-label="Ko'paytirish">+</button>
+          </div>
+        </div>
+        <!-- Raund davomiyligi -->
+        <div class="settings-card">
+          <h2 class="settings-card-title">Raund davomiyligi</h2>
+          <p class="settings-card-desc">Har bir muhokama raundi qancha davom etsin?</p>
+          <div class="settings-stepper">
+            <button type="button" class="stepper-btn" id="durationMinus" aria-label="Kamaytirish">−</button>
+            <span class="stepper-value stepper-value-time" id="durationValue">2:00</span>
+            <button type="button" class="stepper-btn" id="durationPlus" aria-label="Ko'paytirish">+</button>
+          </div>
+        </div>
+        <!-- Sirli o'zgarish -->
+        <div class="settings-card">
+          <h2 class="settings-card-title">Sirli o'zgarish</h2>
+          <p class="settings-card-desc">Ba'zi raundlarda rollar o'zgaradi. Kutilmaganlarga tayyor bo'ling!</p>
+          <div class="settings-toggle" role="group" aria-label="Sirli o'zgarish">
+            <button type="button" class="toggle-option" id="mysteryOff" data-value="off">O'chirilgan</button>
+            <button type="button" class="toggle-option toggle-option-active" id="mysteryOn" data-value="on">Yoqilgan</button>
+          </div>
+        </div>
+        <!-- Yashirin o'yinchilar uchun maslahat -->
+        <div class="settings-card">
+          <h2 class="settings-card-title">Yashirin o'yinchilar uchun maslahat</h2>
+          <p class="settings-card-desc">Imposterlar maxfiy so'z haqida maslahat olsinmi?</p>
+          <div class="settings-toggle" role="group" aria-label="Maslahat">
+            <button type="button" class="toggle-option" id="hintsOff" data-value="off">O'chirilgan</button>
+            <button type="button" class="toggle-option toggle-option-active" id="hintsOn" data-value="on">Yoqilgan</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer footer-settings">
+        <button type="button" class="settings-play-btn" id="btnPlayGame">
+          <span class="settings-play-label">O'YNAB BOSHLASH</span>
+          <span class="settings-play-divider"></span>
+          <span class="settings-play-meta" id="playImposterText">1 ta Imposter</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- O'yin jarayoni: rol ochish, taymer, ovoz, natija -->
+    <div class="view view-game" id="viewGame" aria-hidden="true">
+      <div class="game-phase game-reveal" id="gamePhaseReveal">
+        <!-- Pastki qatlam: qizil kletkali fon + rol paneli + Davom etish -->
+        <div class="game-reveal-under" id="revealUnder">
+          <div class="game-reveal-bottom" id="revealBottom">
+            <div class="game-role-icon" id="revealRoleIcon">👤</div>
+            <p class="game-role-name" id="revealRoleName">JITEL</p>
+            <p class="game-secret-word" id="revealSecretWord"></p>
+            <p class="game-role-hint" id="revealRoleHint"></p>
+          </div>
+          <button type="button" class="game-continue-btn" id="btnRevealContinue" style="display:none">Davom etish</button>
+        </div>
+        <!-- Ustki karta: butun ekran yashil, barmoq/cursor bilan yuqoriga siljitiladi -->
+        <div class="game-reveal-card" id="revealCard">
+          <header class="game-header">
+            <button type="button" class="btn-back game-back" id="btnGameBack" aria-label="Orqaga">&lt;</button>
+            <span class="game-player-label" id="revealPlayerLabel">1-o'yinchi</span>
+          </header>
+          <div class="game-reveal-top" id="revealTop">
+            <div class="game-reveal-character" aria-hidden="true">🎭</div>
+            <p class="game-reveal-hint" id="revealSwipeText">Maxfiy so'zni ko'rish uchun yuqoriga siljiting</p>
+            <span class="game-reveal-arrow" aria-hidden="true">^</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-phase game-pass" id="gamePhasePass" style="display:none">
+        <header class="game-header">
+          <button type="button" class="btn-back game-back" id="btnPassBack">&lt;</button>
+          <span class="game-player-label">O'yin</span>
+        </header>
+        <div class="game-pass-character" aria-hidden="true">🎉</div>
+        <p class="game-pass-text" id="passText">Telefoni <strong id="passPlayerName">2-o'yinchi</strong> ga uzating</p>
+        <button type="button" class="game-continue-btn game-pass-btn" id="btnPassContinue">Davom etish</button>
+      </div>
+      <div class="game-phase game-moment" id="gamePhaseMoment" style="display:none">
+        <div class="game-moment-content">
+          <h2 class="game-moment-title">HAQIQAT<br>PAYTI</h2>
+        </div>
+      </div>
+      <div class="game-phase game-timer" id="gamePhaseTimer" style="display:none">
+        <header class="game-header game-timer-header">
+          <button type="button" class="btn-back game-back" id="btnTimerBack">&lt;</button>
+          <button type="button" class="btn-info game-timer-info" id="btnTimerInfo">i</button>
+        </header>
+        <div class="game-timer-display">
+          <p class="game-timer-label">Taymer</p>
+          <p class="game-timer-value" id="timerValue">2:00</p>
+        </div>
+        <div class="game-timer-wave-wrap">
+          <div class="game-timer-wave" id="timerWave"></div>
+        </div>
+        <div class="game-timer-actions">
+          <button type="button" class="game-timer-btn" id="btnTimerPause">To'xtatish</button>
+          <button type="button" class="game-timer-btn game-timer-vote" id="btnTimerVote">Ovoz berish</button>
+        </div>
+      </div>
+      <div class="game-phase game-voting" id="gamePhaseVoting" style="display:none">
+        <header class="game-header">
+          <button type="button" class="btn-back game-back" id="btnVotingBack">&lt;</button>
+          <span class="game-player-label">Ovoz berish</span>
+        </header>
+        <h2 class="game-voting-title">Kim Imposter?</h2>
+        <p class="game-voting-sub">Ovozingizni bering</p>
+        <div class="game-voting-cards" id="votingCards"></div>
+        <button type="button" class="game-submit-votes-btn" id="btnSubmitVotes">Ovozlarni yuborish</button>
+      </div>
+      <div class="game-phase game-results" id="gamePhaseResults" style="display:none">
+        <h2 class="game-results-title">Natija</h2>
+        <div class="game-results-panel" id="resultsPanel">
+          <p class="game-results-message" id="resultsMessage">O'yinchilar yutdi!</p>
+          <p class="game-results-detail" id="resultsDetail">Imposter topildi</p>
+          <div class="game-results-card" id="resultsImposterCard">
+            <span class="game-results-card-emoji">🎭</span>
+            <span class="game-results-card-name" id="resultsImposterName">—</span>
+          </div>
+          <div class="game-results-secret">
+            <p class="game-results-secret-label">Maxfiy so'z</p>
+            <p class="game-results-secret-word" id="resultsSecretWord">—</p>
+          </div>
+        </div>
+        <button type="button" class="game-play-again-btn" id="btnPlayAgain">Qayta o'ynash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sozlamalar modali — pastdan chiqadi, til tanlash (O'zbek, Rus, English) -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal-options" id="modalOptions" role="dialog" aria-modal="true">
+      <!-- Sozlamalar sahifasi -->
+      <div class="modal-panel modal-options-panel" id="panelOptions">
+        <h2 class="modal-options-title" id="modalTitle">Sozlamalar</h2>
+        <ul class="modal-options-list">
+          <li>
+            <button type="button" class="modal-option-item" id="btnLanguage">
+              <span class="modal-option-text">Til</span>
+              <svg class="modal-option-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </button>
+          </li>
+        </ul>
+        <button type="button" class="modal-close-btn" id="btnModalClose">Yopish</button>
+      </div>
+      <!-- Tilni tanlang sahifasi — O'zbek, Rus, English, rasmdagidek -->
+      <div class="modal-panel modal-lang-panel" id="panelLang" aria-hidden="true">
+        <h2 class="modal-options-title">Tilni tanlang</h2>
+        <ul class="modal-options-list modal-lang-list">
+          <li>
+            <button type="button" class="modal-option-item modal-lang-item" data-lang="uz">
+              <span class="modal-option-text">O'zbek</span>
+              <span class="modal-lang-check" aria-hidden="true">✓</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="modal-option-item modal-lang-item" data-lang="ru">
+              <span class="modal-option-text">Русский</span>
+              <span class="modal-lang-check" aria-hidden="true">✓</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="modal-option-item modal-lang-item" data-lang="en">
+              <span class="modal-option-text">English</span>
+              <span class="modal-lang-check" aria-hidden="true">✓</span>
+            </button>
+          </li>
+        </ul>
+        <button type="button" class="modal-close-btn modal-back-btn" id="btnLangBack">Orqaga</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game-words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
